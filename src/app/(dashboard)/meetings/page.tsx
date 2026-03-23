@@ -17,13 +17,18 @@ interface Props {
 const Page = async ({ searchParams }: Props) => {
     const filters = await loadSearchParams(searchParams);
 
-    const session = await auth.api.getSession({
-            headers: await headers(),
-          });
-        
-          if(!session) {
-            redirect("/sign-in");
-          }
+    let session;
+    try {
+      session = await auth.api.getSession({
+        headers: await headers(),
+      });
+    } catch {
+      redirect("/sign-in");
+    }
+
+    if (!session) {
+      redirect("/sign-in");
+    }
 
     const queryClient = getQueryClient();
     void queryClient.prefetchQuery(
@@ -42,7 +47,6 @@ const Page = async ({ searchParams }: Props) => {
             </Suspense>
         </HydrationBoundary>
         </>
-        
     );
 }
 

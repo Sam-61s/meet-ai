@@ -13,14 +13,14 @@ const Layout = ({ children }: Props) => {
     return ( 
         <SidebarProvider>
             <DashboardSideBar />
-            <main className="flex flex-col h-screen w-screen bg-muted">
+            <main className="flex flex-col h-svh min-h-0 w-0 flex-1 bg-muted overflow-hidden">
                 <DashboardNavbar />
-                {children}
+                <div className="flex-1 overflow-y-auto">
+                    {children}
+                </div>
             </main>
         </SidebarProvider>
      );
 }
 
 export default Layout;
- 
-

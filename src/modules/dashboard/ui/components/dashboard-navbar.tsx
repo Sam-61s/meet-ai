@@ -25,17 +25,20 @@ export const DashboardNavbar = () => {
     return (
         <>
         <DashboardCommand open={commandOpen} setOpen={setCommandOpen} />
-            <nav className="flex px-4 gap-x-2 items-center py-3 border-b bg-background">
-                <Button className="size-9" variant="outline" onClick={toggleSidebar}>
+            <nav className="flex px-3 sm:px-4 gap-x-2 items-center py-3 border-b bg-background shrink-0">
+                <Button className="size-9 shrink-0" variant="outline" onClick={toggleSidebar}>
                     {(state === "collapsed" || isMobile) ? <PanelLeftIcon className="size-4" /> : <PanelLeftCloseIcon className="size-4" />}
                 </Button>
 
-                <Button className="h-9 w-[240px] justify-start font-normal text-muted-foreground hover:text-muted-foreground" variant="outline"
+                <Button
+                    className="h-9 flex-1 sm:flex-none sm:w-[240px] max-w-[320px] justify-start font-normal text-muted-foreground hover:text-muted-foreground"
+                    variant="outline"
                     size="sm"
-                    onClick={() => setCommandOpen((open) => !open)}>
-                    <SearchIcon />
-                    Search
-                    <kbd className="ml-auto pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+                    onClick={() => setCommandOpen((open) => !open)}
+                >
+                    <SearchIcon className="size-4 shrink-0" />
+                    <span className="truncate">Search</span>
+                    <kbd className="ml-auto pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
                         <span className="text-xs">&#8984;</span>K
                     </kbd>
                 </Button>
